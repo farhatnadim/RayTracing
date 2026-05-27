@@ -13,6 +13,7 @@ add_executable(inOneWeekend
     src/ray.h
     src/camera.h
     src/settings.h
+    src/image.h
 )
 
 # ---- Unit tests (doctest, vendored in tests/doctest.h) ----
@@ -29,6 +30,7 @@ if(BUILD_TESTS)
         tests/test_color.cpp
         tests/test_settings.cpp
         tests/test_ray_color.cpp
+        tests/test_image.cpp
     )
     target_include_directories(unit_tests PRIVATE src tests)
 

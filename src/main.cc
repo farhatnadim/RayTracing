@@ -1,35 +1,15 @@
 #include "camera.h"
-#include "color.h"
-#include "ray.h"
+#include "image.h"
 #include "settings.h"
-
-#include <iostream>
 
 static settings g_settings;
 
-int main() {
-
-    // Image (see the static global g_settings)
+int main(int argc, char** argv) {
+    const std::string path = (argc > 1) ? argv[1] : "image.ppm";
 
     int image_width  = g_settings.image_width;
     int image_height = g_settings.image_height;
 
-    // Camera
-
     camera cam(image_width, image_height);
-
-    // Render
-
-    std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
-
-    for (int j = 0; j < image_height; j++) {
-        std::clog << "\rScanlines remaining: " << (image_height - j) << ' ' << std::flush;
-        for (int i = 0; i < image_width; i++) {
-            ray r = cam.get_ray(i, j);
-            color pixel_color = ray_color(r);
-            write_color(std::cout, pixel_color);
-        }
-    }
-
-    std::clog << "\rDone.                 \n";
+    write_image(path, image_width, image_height, cam);
 }

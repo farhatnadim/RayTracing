@@ -1,6 +1,6 @@
 #include "test_helpers.h"
 
-#include "ray_color.h"
+#include "color.h"
 
 TEST_CASE("ray_color: straight up is full sky blue") {
     color c = ray_color(ray(point3(0, 0, 0), vec3(0, 1, 0)));

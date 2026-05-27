@@ -1,9 +1,7 @@
 #include "camera.h"
 #include "color.h"
 #include "ray.h"
-#include "ray_color.h"
 #include "settings.h"
-#include "vec3.h"
 
 #include <iostream>
 

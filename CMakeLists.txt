@@ -13,7 +13,6 @@ add_executable(inOneWeekend
     src/ray.h
     src/camera.h
     src/settings.h
-    src/ray_color.h
 )
 
 # ---- Unit tests (doctest, vendored in tests/doctest.h) ----

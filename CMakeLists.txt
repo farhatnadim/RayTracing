@@ -11,4 +11,27 @@ add_executable(inOneWeekend
     src/vec3.h
     src/color.h
     src/ray.h
+    src/camera.h
+    src/settings.h
+    src/ray_color.h
 )
+
+# ---- Unit tests (doctest, vendored in tests/doctest.h) ----
+option(BUILD_TESTS "Build the unit tests" ON)
+
+if(BUILD_TESTS)
+    enable_testing()
+
+    add_executable(unit_tests
+        tests/doctest_main.cpp
+        tests/test_vec3.cpp
+        tests/test_ray.cpp
+        tests/test_camera.cpp
+        tests/test_color.cpp
+        tests/test_settings.cpp
+        tests/test_ray_color.cpp
+    )
+    target_include_directories(unit_tests PRIVATE src tests)
+
+    add_test(NAME unit_tests COMMAND unit_tests)
+endif()

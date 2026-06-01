@@ -15,13 +15,32 @@ can rotate around it and see exactly what the ray-tracer is computing:
 The hit test is a verbatim port of `color.h::hit_sphere`, so what you see in 3D
 matches what the renderer puts in `image.ppm`.
 
-## Dependencies (macOS, Homebrew)
+## Dependencies
+
+macOS (Homebrew):
 
 ```bash
 brew install glfw glm
 ```
 
-OpenGL is provided by the system framework — no GLAD/GLEW needed.
+OpenGL is provided by the system framework — no GLEW needed.
+
+Linux (Debian/Ubuntu):
+
+```bash
+sudo apt install libglfw3-dev libglm-dev libglew-dev
+```
+
+Windows (vcpkg):
+
+```powershell
+vcpkg install glfw3 glm glew
+cmake -S visual_validation -B visual_validation/build ^
+      -DCMAKE_TOOLCHAIN_FILE=<vcpkg-root>/scripts/buildsystems/vcpkg.cmake
+cmake --build visual_validation/build --config Release
+```
+
+GLEW is used as the OpenGL 3.3 core extension loader on Linux and Windows.
 
 ## Build & run
 

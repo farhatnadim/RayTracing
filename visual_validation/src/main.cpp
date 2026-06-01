@@ -21,9 +21,14 @@
 //   R                  reset the orbit camera
 //   ESC                quit
 
-#define GLFW_INCLUDE_NONE
-#include <GLFW/glfw3.h>
-#include <OpenGL/gl3.h>
+#if defined(__APPLE__)
+    #define GLFW_INCLUDE_NONE
+    #include <GLFW/glfw3.h>
+    #include <OpenGL/gl3.h>
+#else
+    #include <GL/glew.h>
+    #include <GLFW/glfw3.h>
+#endif
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -327,6 +332,15 @@ int main() {
     }
     glfwMakeContextCurrent(win);
     glfwSwapInterval(1);
+
+#if !defined(__APPLE__)
+    glewExperimental = GL_TRUE;
+    if (GLenum err = glewInit(); err != GLEW_OK) {
+        std::fprintf(stderr, "GLEW init failed: %s\n", glewGetErrorString(err));
+        glfwTerminate();
+        return 1;
+    }
+#endif
     glfwSetCursorPosCallback(win, cursor_cb);
     glfwSetMouseButtonCallback(win, mouse_cb);
     glfwSetScrollCallback(win, scroll_cb);
